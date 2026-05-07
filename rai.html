@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Department of Robotics & AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#071B2A;
+    --secondary:#00D4FF;
+    --accent:#7B61FF;
+    --light:#F4F8FC;
+    --dark:#111827;
+    --text:#4B5563;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--light);
+    color:var(--text);
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+section{
+    padding:80px 0;
+}
+
+h1,h2,h3{
+    color:var(--primary);
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 24px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:var(--secondary);
+    color:#000;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    border:2px solid white;
+    color:white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* NAVBAR */
+
+header{
+    background:rgba(7,27,42,0.95);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(10px);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    color:white;
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1400&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero h1{
+    font-size:4rem;
+    line-height:1.1;
+    color:white;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+/* ROLE SECTION */
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+.roles{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.card p{
+    margin-bottom:20px;
+}
+
+/* PROGRAMS */
+
+.program-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.program{
+    background:white;
+    border-left:6px solid var(--secondary);
+    padding:30px;
+    border-radius:18px;
+}
+
+.program ul{
+    margin-top:15px;
+    padding-left:20px;
+}
+
+/* LABS */
+
+.labs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.lab{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.lab img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.lab-content{
+    padding:25px;
+}
+
+/* NEWS */
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.news{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    border-top:5px solid var(--accent);
+}
+
+.tag{
+    background:#EDE9FE;
+    color:var(--accent);
+    padding:6px 12px;
+    border-radius:20px;
+    display:inline-block;
+    margin-bottom:15px;
+    font-size:0.85rem;
+}
+
+/* FACULTY */
+
+.faculty-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.faculty{
+    background:white;
+    text-align:center;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.faculty img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+/* PUBLICATIONS */
+
+.repository{
+    background:white;
+    border-radius:20px;
+    padding:40px;
+}
+
+.search-box{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:25px;
+}
+
+.pub-item{
+    padding:20px;
+    border-bottom:1px solid #ddd;
+}
+
+/* SPOTLIGHT */
+
+.spotlight{
+    background:linear-gradient(135deg,var(--primary),#123456);
+    color:white;
+    padding:50px;
+    border-radius:25px;
+}
+
+.spotlight h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+/* ACCESSIBILITY */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+/* CHATBOT */
+
+.chatbot{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:70px;
+    height:70px;
+    background:var(--secondary);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+}
+
+/* ACCESSIBILITY */
+
+a:focus,
+button:focus{
+    outline:3px solid var(--secondary);
+    outline-offset:3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container">
+<nav>
+
+<div class="logo">Robotics & AI Department</div>
+
+<div class="nav-links">
+<a href="#academics">Academics</a>
+<a href="#labs">Research & Labs</a>
+<a href="#people">People</a>
+<a href="#admissions">Admissions</a>
+<a href="#news">News</a>
+</div>
+
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content">
+
+<h1>Innovating the Future with Robotics & Artificial Intelligence</h1>
+
+<p>
+A human-centered, design-thinking driven department empowering students,
+researchers, and industry leaders to solve real-world challenges using intelligent technologies.
+</p>
+
+<div class="hero-buttons">
+<a href="#admissions" class="btn btn-primary">Apply Now</a>
+<a href="#labs" class="btn btn-outline">Explore Labs</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ROLE BASED ACCESS -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Quick Access Portals</h2>
+<p>Tailored experiences for every visitor.</p>
+</div>
+
+<div class="roles">
+
+<div class="card">
+<h3>Prospective Students</h3>
+<p>Explore programs, admissions, scholarships, and campus experiences.</p>
+<a href="#admissions" class="btn btn-primary">Explore Admissions</a>
+</div>
+
+<div class="card">
+<h3>Current Students</h3>
+<p>Access schedules, labs, internships, and learning resources.</p>
+<a href="#academics" class="btn btn-primary">Student Portal</a>
+</div>
+
+<div class="card">
+<h3>Industry Partners</h3>
+<p>Collaborate through funded research, innovation projects, and recruitment.</p>
+<a href="#labs" class="btn btn-primary">Partner With Us</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ACADEMICS -->
+
+<section id="academics">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Academic Programs</h2>
+<p>Future-ready curriculum designed for innovation and impact.</p>
+</div>
+
+<div class="program-grid">
+
+<div class="program">
+<h3>B.Tech in Robotics & AI</h3>
+<p>Hands-on undergraduate education integrating AI, robotics, IoT, and automation.</p>
+
+<ul>
+<li>Downloadable syllabus</li>
+<li>Course prerequisites</li>
+<li>Industry projects</li>
+<li>Credit requirements</li>
+</ul>
+</div>
+
+<div class="program">
+<h3>M.Tech in Intelligent Systems</h3>
+<p>Advanced studies in machine intelligence, autonomous systems, and robotics research.</p>
+
+<ul>
+<li>Research electives</li>
+<li>Innovation labs</li>
+<li>Internship pathways</li>
+<li>AI specialization</li>
+</ul>
+</div>
+
+<div class="program">
+<h3>PhD in Robotics & AI</h3>
+<p>Interdisciplinary doctoral research focused on emerging intelligent technologies.</p>
+
+<ul>
+<li>Publication guidance</li>
+<li>Patent support</li>
+<li>Global conferences</li>
+<li>Industry collaboration</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ADMISSIONS -->
+
+<section id="admissions">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Admissions Hub</h2>
+<p>Transparent and student-friendly application process.</p>
+</div>
+
+<div class="roles">
+
+<div class="card">
+<h3>How to Apply</h3>
+<p>Simple step-by-step admissions process with online application support.</p>
+</div>
+
+<div class="card">
+<h3>Deadlines & Entrance Exams</h3>
+<p>Track important dates, exam requirements, counseling schedules, and scholarships.</p>
+</div>
+
+<div class="card">
+<h3>Placement Statistics</h3>
+<p>95% placement success with recruiters from AI, robotics, and tech industries.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LABS -->
+
+<section id="labs">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Research Labs & Facilities</h2>
+<p>State-of-the-art labs driving breakthrough discoveries.</p>
+</div>
+
+<div class="labs">
+
+<div class="lab">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1400&auto=format&fit=crop">
+
+<div class="lab-content">
+<h3>Computer Vision Lab</h3>
+<p>Deep learning, image recognition, autonomous perception systems, and AI analytics.</p>
+</div>
+</div>
+
+<div class="lab">
+<img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1400&auto=format&fit=crop">
+
+<div class="lab-content">
+<h3>Drone Innovation Lab</h3>
+<p>Research in UAV systems, aerial robotics, navigation algorithms, and simulations.</p>
+</div>
+</div>
+
+<div class="lab">
+<img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=1400&auto=format&fit=crop">
+
+<div class="lab-content">
+<h3>Human-Robot Interaction Lab</h3>
+<p>Developing socially intelligent robots for healthcare, education, and smart systems.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NEWS -->
+
+<section id="news">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Live News & Events</h2>
+<p>Latest activities, competitions, and innovation milestones.</p>
+</div>
+
+<div class="news-grid">
+
+<div class="news">
+<span class="tag">Hackathon</span>
+<h3>National Robotics Challenge 2026</h3>
+<p>Students compete in AI-powered robotics innovation tracks.</p>
+</div>
+
+<div class="news">
+<span class="tag">Guest Lecture</span>
+<h3>Responsible AI & Ethics Summit</h3>
+<p>Global experts discuss ethics, governance, and future AI systems.</p>
+</div>
+
+<div class="news">
+<span class="tag">Research Grant</span>
+<h3>₹5 Crore Innovation Funding</h3>
+<p>Department secures major grant for smart robotics research initiatives.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PUBLICATIONS -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Publications Repository</h2>
+<p>Search faculty and student publications, patents, and conference papers.</p>
+</div>
+
+<div class="repository">
+
+<input type="text" class="search-box" placeholder="Search research papers, patents, conferences...">
+
+<div class="pub-item">
+<h3>AI-Based Autonomous Navigation for Smart Drones</h3>
+<p>International Conference on Intelligent Robotics, 2026</p>
+</div>
+
+<div class="pub-item">
+<h3>Human-Centered Robot Interaction Framework</h3>
+<p>Journal of Advanced AI Systems, 2025</p>
+</div>
+
+<div class="pub-item">
+<h3>Patent: Adaptive Machine Vision for Industrial Automation</h3>
+<p>Filed by Robotics Innovation Lab</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FACULTY -->
+
+<section id="people">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Faculty Directory</h2>
+<p>Meet the researchers and innovators shaping the future.</p>
+</div>
+
+<div class="faculty-grid">
+
+<div class="faculty">
+<img src="https://randomuser.me/api/portraits/women/65.jpg">
+<h3>Dr. Asha Rao</h3>
+<p>AI & Deep Learning</p>
+<p>Office Hours: Mon-Wed 2PM–4PM</p>
+<p>Email: asha.rao@university.edu</p>
+</div>
+
+<div class="faculty">
+<img src="https://randomuser.me/api/portraits/men/44.jpg">
+<h3>Dr. Vikram Iyer</h3>
+<p>Autonomous Robotics</p>
+<p>Office Hours: Tue-Thu 1PM–3PM</p>
+<p>Email: vikram.iyer@university.edu</p>
+</div>
+
+<div class="faculty">
+<img src="https://randomuser.me/api/portraits/women/48.jpg">
+<h3>Dr. Neha Sharma</h3>
+<p>Human-Robot Interaction</p>
+<p>Office Hours: Fri 10AM–1PM</p>
+<p>Email: neha.sharma@university.edu</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SPOTLIGHT -->
+
+<section>
+
+<div class="container">
+
+<div class="spotlight">
+
+<h2>Student & Alumni Success Stories</h2>
+
+<p>
+Our graduates work at leading AI and robotics companies, launch innovative startups,
+and publish globally recognized research papers.
+</p>
+
+<br>
+
+<ul>
+<li>✔ Robotics startup incubated by alumni</li>
+<li>✔ International AI competition winners</li>
+<li>✔ Recruiters: Tesla, NVIDIA, Bosch, Infosys</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ACCESSIBILITY -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Interactive & Inclusive Experience</h2>
+<p>Accessible, engaging, and mobile-first for every user.</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<h3>AI Chatbot Assistant</h3>
+<p>24/7 virtual assistant answering admissions, campus, and course-related queries.</p>
+</div>
+
+<div class="feature">
+<h3>Virtual Lab Tours</h3>
+<p>360° immersive experiences allowing remote visitors to explore robotics facilities.</p>
+</div>
+
+<div class="feature">
+<h3>Accessibility Features</h3>
+<p>Screen-reader compatibility, keyboard navigation, and high-contrast support.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>Department of Robotics & Artificial Intelligence</h3>
+
+<p>
+Innovating Intelligent Futures Through Design Thinking
+</p>
+
+</footer>
+
+<!-- CHATBOT -->
+
+<div class="chatbot">
+🤖
+</div>
+
+</body>
+</html>
